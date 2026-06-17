@@ -140,18 +140,11 @@ function disableButtons(buttons, disable) {
     });
 }
 
-function enableButtons(buttons) {
-    buttons.forEach((button) => {
-        button.disabled = false;
-    });
-}
-
 function hideElements(buttons, hide) {
     buttons.forEach((button) => {
         button.hidden = hide;
     });
 }
-
 
 function checkAnswer(answer, correctAnswer) {
     if (answer === correctAnswer) {
