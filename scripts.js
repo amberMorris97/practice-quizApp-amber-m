@@ -42,122 +42,84 @@ const feedback = document.getElementById('feedback');
 
 let currentQuestion = 1;
 
+setQuestions();
+
 /** EVENT LISTENERS  */
 buttonOne.addEventListener('click', (event) => {
-    nextQuestion.disabled = false;
-    buttonTwo.disabled = true;
-    buttonThree.disabled = true;
-    buttonFour.disabled = true;
+    enableNext();
+
+    disableButtons([buttonTwo, buttonThree, buttonFour], true);
 
     let { value } = event.target;
 
-    if (value.toString() == questions[currentQuestion - 1].correctAnswer) {
-        feedback.innerText = 'Correct!';
-    } else {
-        feedback.innerText = 'Incorrect.'
-    }
+    checkAnswer(value.toString(), questions[currentQuestion - 1].correctAnswer.toString());
+
 });
 
 buttonTwo.addEventListener('click', (event) => {
-    nextQuestion.disabled = false;
-    buttonOne.disabled = true;
-    buttonThree.disabled = true;
-    buttonFour.disabled = true;
-
+    enableNext();
+   
+    disableButtons([buttonOne, buttonThree, buttonFour], true);
+    
     let { value } = event.target;
 
-    if (value.toString() == questions[currentQuestion - 1].correctAnswer) {
-        feedback.innerText = 'Correct!';
-    } else {
-        feedback.innerText = 'Incorrect.'
-    }
+    checkAnswer(value.toString(), questions[currentQuestion - 1].correctAnswer.toString());
 });
 
 buttonThree.addEventListener('click', (event) => {
-    nextQuestion.disabled = false;
-    buttonOne.disabled = true;
-    buttonTwo.disabled = true;
-    buttonFour.disabled = true;
+    enableNext();
+    
+    disableButtons([buttonOne, buttonTwo, buttonFour], true);
 
     let { value } = event.target;
 
-    if (value.toString() == questions[currentQuestion - 1].correctAnswer) {
-        feedback.innerText = 'Correct!';
-    } else {
-        feedback.innerText = 'Incorrect.'
-    }
+    checkAnswer(value.toString(), questions[currentQuestion - 1].correctAnswer.toString());
 });
 
 buttonFour.addEventListener('click', (event) => {
-    nextQuestion.disabled = false;
-    buttonOne.disabled = true;
-    buttonTwo.disabled = true;
-    buttonThree.disabled = true;
+    enableNext();
+
+    disableButtons([buttonOne, buttonTwo, buttonThree], true);
 
     let { value } = event.target;
 
-    if (value.toString() == questions[currentQuestion - 1].correctAnswer) {
-        feedback.innerText = 'Correct!';
-    } else {
-        feedback.innerText = 'Incorrect.'
-    }
+    checkAnswer(value.toString(), questions[currentQuestion - 1].correctAnswer.toString());
 });
 
 nextQuestion.addEventListener('click', (event) => {
     if (event.target.innerText === 'Restart?') {
         currentQuestion = 1;
 
-        buttonOne.hidden = false;
-        buttonTwo.hidden = false;
-        buttonThree.hidden = false;
-        buttonFour.hidden = false;
+        hideElements([buttonOne, buttonTwo, buttonThree, buttonFour], false);
+  
+        hideElements([answerOne, answerTwo, answerThree, answerFour], false);
 
-        answerOne.hidden = false;
-        answerTwo.hidden = false;
-        answerThree.hidden = false;
-        answerFour.hidden = false;
+        disableButtons([buttonOne, buttonTwo, buttonThree, buttonFour], false);
 
-        questionNum.innerText = currentQuestion;
-        question.innerText = questions[0].question;
-        answerOne.innerText = questions[0].answers[0];
-        answerTwo.innerText = questions[0].answers[1];
-        answerThree.innerText = questions[0].answers[2];
-        answerFour.innerText = questions[0].answers[3];
+        setQuestions();
 
-        buttonOne.disabled = false;
-        buttonTwo.disabled = false;
-        buttonThree.disabled = false;
-        buttonFour.disabled = false;
 
         feedback.innerText = '';
         nextQuestion.innerText = 'Next Question';
-        nextQuestion.disabled = true;
+        disableNext();
 
         return;
     }
 
     if (currentQuestion >= questions.length) {  
         question.innerText = 'Quiz Completed!';
-        buttonOne.hidden = true;
-        buttonTwo.hidden = true;
-        buttonThree.hidden = true;
-        buttonFour.hidden = true;
+        
+        hideElements([buttonOne, buttonTwo, buttonThree, buttonFour], true);
 
-        answerOne.hidden = true;
-        answerTwo.hidden = true;
-        answerThree.hidden = true;
-        answerFour.hidden = true;
+        hideElements([answerOne, answerTwo, answerThree, answerFour], true);
 
         nextQuestion.innerText = 'Restart?';
         return;
     }
 
 
-    buttonOne.disabled = false;
-    buttonTwo.disabled = false;
-    buttonThree.disabled = false;
-    buttonFour.disabled = false;
-    nextQuestion.disabled = true;
+    disableButtons([buttonOne, buttonTwo, buttonThree, buttonFour], false);
+    disableNext();
 
     feedback.innerText = '';
 
@@ -172,12 +134,50 @@ nextQuestion.addEventListener('click', (event) => {
 
 });
 
-questionNum.innerText = currentQuestion;
-question.innerText = questions[0].question;
-answerOne.innerText = questions[0].answers[0];
-answerTwo.innerText = questions[0].answers[1];
-answerThree.innerText = questions[0].answers[2];
-answerFour.innerText = questions[0].answers[3];
+function disableButtons(buttons, disable) {
+    buttons.forEach((button) => {
+        button.disabled = disable;
+    });
+}
+
+function enableButtons(buttons) {
+    buttons.forEach((button) => {
+        button.disabled = false;
+    });
+}
+
+function hideElements(buttons, hide) {
+    buttons.forEach((button) => {
+        button.hidden = hide;
+    });
+}
+
+
+function checkAnswer(answer, correctAnswer) {
+    if (answer === correctAnswer) {
+        feedback.innerText = 'Correct!';
+    } else {
+        feedback.innerText = 'Incorrect.';
+    }
+}
+
+function enableNext() {
+    nextQuestion.disabled = false;
+}
+
+function disableNext() {
+    nextQuestion.disabled = true;
+}
+
+function setQuestions() {
+    questionNum.innerText = currentQuestion;
+    question.innerText = questions[0].question;
+    answerOne.innerText = questions[0].answers[0];
+    answerTwo.innerText = questions[0].answers[1];
+    answerThree.innerText = questions[0].answers[2];
+    answerFour.innerText = questions[0].answers[3];
+}
+
 
 
 
