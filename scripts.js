@@ -53,7 +53,6 @@ buttonOne.addEventListener('click', (event) => {
     let { value } = event.target;
 
     checkAnswer(value.toString(), questions[currentQuestion - 1].correctAnswer.toString());
-
 });
 
 buttonTwo.addEventListener('click', (event) => {
@@ -91,16 +90,13 @@ nextQuestion.addEventListener('click', (event) => {
         currentQuestion = 1;
 
         hideElements([buttonOne, buttonTwo, buttonThree, buttonFour], false);
-  
         hideElements([answerOne, answerTwo, answerThree, answerFour], false);
-
         disableButtons([buttonOne, buttonTwo, buttonThree, buttonFour], false);
-
         setQuestions();
+        resetFeedback();
 
-
-        feedback.innerText = '';
         nextQuestion.innerText = 'Next Question';
+
         disableNext();
 
         return;
@@ -113,26 +109,25 @@ nextQuestion.addEventListener('click', (event) => {
 
         hideElements([answerOne, answerTwo, answerThree, answerFour], true);
 
+        resetFeedback();
+
+        questionNum.innerText = 'Quiz Complete';
+
         nextQuestion.innerText = 'Restart?';
+
         return;
     }
 
 
     disableButtons([buttonOne, buttonTwo, buttonThree, buttonFour], false);
     disableNext();
-
-    feedback.innerText = '';
-
+    resetFeedback();
+    
     currentQuestion++;
-
-    questionNum.innerText = currentQuestion;
-    question.innerText = questions[currentQuestion - 1].question;
-    answerOne.innerText = questions[currentQuestion - 1].answers[0];
-    answerTwo.innerText = questions[currentQuestion - 1].answers[1];
-    answerThree.innerText = questions[currentQuestion - 1].answers[2];
-    answerFour.innerText = questions[currentQuestion - 1].answers[3];
-
+    setQuestions(currentQuestion - 1);
 });
+
+/** Helper Functions */
 
 function disableButtons(buttons, disable) {
     buttons.forEach((button) => {
@@ -162,135 +157,15 @@ function disableNext() {
     nextQuestion.disabled = true;
 }
 
-function setQuestions() {
+function setQuestions(curr = 0) {
     questionNum.innerText = currentQuestion;
-    question.innerText = questions[0].question;
-    answerOne.innerText = questions[0].answers[0];
-    answerTwo.innerText = questions[0].answers[1];
-    answerThree.innerText = questions[0].answers[2];
-    answerFour.innerText = questions[0].answers[3];
+    question.innerText = questions[curr].question;
+    answerOne.innerText = questions[curr].answers[0];
+    answerTwo.innerText = questions[curr].answers[1];
+    answerThree.innerText = questions[curr].answers[2];
+    answerFour.innerText = questions[curr].answers[3];
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// const answerBtnOne = document.getElementById('answer-btn-one');
-// const answerBtnTwo = document.getElementById('answer-btn-two');
-// const answerBtnThree = document.getElementById('answer-btn-three');
-// const answerBtnFour = document.getElementById('answer-btn-four');
-
-// const answerOne = document.getElementById('answer-one');
-// const answerTwo = document.getElementById('answer-two');
-// const answerThree = document.getElementById('answer-three');
-// const answerFour = document.getElementById('answer-four');
-
-// const question = document.getElementById('question');
-// const questionNum = document.getElementById('question-num');
-
-// const nextQuestion = document.getElementById('next-question');
-
-// let currentQuestion = 0;
-// const answers = [];
-
-// /** EVENT LISTENERS */
-// answerBtnOne.addEventListener('click', (event) => {
-//   answers.push(event.target.innerText);
-// });
-
-// answerBtnTwo.addEventListener('click', (event) => {
-//   answers.push(event.target.innerText);
-// });
-
-// answerBtnThree.addEventListener('click', (event) => {
-//   answers.push(event.target.innerText);
-// });
-
-// answerBtnFour.addEventListener('click', (event) => {
-//   answers.push(event.target.innerText);
-// });
-
-// questionNum.innerText = 1;
-// question.innerText = questions[currentQuestion].question;
-// answerOne.innerText = questions[currentQuestion].answers[0];
-// answerTwo.innerText = questions[currentQuestion].answers[1];
-// answerThree.innerText = questions[currentQuestion].answers[2];
-// answerFour.innerText = questions[currentQuestion].answers[3];
-
-// nextQuestion.addEventListener('click', (event) => {
-//     if (nextQuestion.innerText === 'Grade Quiz') {
-//         console.log('grading...')
-//         return;
-//     }
-
-//     currentQuestion++;
-//     questionNum.innerText = currentQuestion + 1;
-//     question.innerText = questions[currentQuestion].question;
-//     answerOne.innerText = questions[currentQuestion].answers[0];
-//     answerTwo.innerText = questions[currentQuestion].answers[1];
-//     answerThree.innerText = questions[currentQuestion].answers[2];
-//     answerFour.innerText = questions[currentQuestion].answers[3];
-
-//     if (currentQuestion === questions.length - 1) {
-//         nextQuestion.innerText = 'Grade Quiz';
-//     }
-
-// });
+function resetFeedback() {
+    feedback.innerText = '';
+}
